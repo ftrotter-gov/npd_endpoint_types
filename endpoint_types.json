@@ -30,19 +30,34 @@
     "documentation": "A bulk download URL for the payer's complete provider network directory delivered as a pre-generated NDJSON archive, intended for consumers who need the full dataset rather than incremental queries."
   },
   {
-    "type": "davinci_pdex_provider_endpoint",
+    "type": "davinci_pdex_provider_to_payer_single_endpoint",
     "ig_url": "https://hl7.org/fhir/us/davinci-pdex/",
-    "documentation": "A FHIR endpoint that allows providers to access a patient's payer-held clinical and claims data, supporting care coordination and reducing duplicative data collection."
+    "documentation": "The payer's FHIR base URL for a treating provider or its EHR to match an individual patient and retrieve that patient's health data. Use this for individual access such as HRex $member-match followed by patient-specific queries."
   },
   {
-    "type": "davinci_pdex_payer_endpoint",
+    "type": "davinci_pdex_provider_to_payer_bulk_endpoint",
     "ig_url": "https://hl7.org/fhir/us/davinci-pdex/",
-    "documentation": "A FHIR endpoint that enables one payer to retrieve a member's clinical and claims data from a prior payer when the member transitions coverage, supporting continuity of care."
+    "documentation": "The payer's FHIR base URL for a provider to retrieve data for a group of patients. In PDex Provider Access v2, the provider uses $provider-member-match with treatment attestations and then $davinci-data-export. Use this type even when the group contains one patient."
   },
   {
-    "type": "davinci_pdex_patient_endpoint",
+    "type": "davinci_pdex_patient_to_payer_endpoint",
     "ig_url": "https://hl7.org/fhir/us/davinci-pdex/",
-    "documentation": "A FHIR endpoint that allows patients (members) to access their own payer-held clinical and claims data, including adjudicated claims, encounters, and clinical information derived from those claims."
+    "documentation": "The payer's Patient Access FHIR base URL for a patient or an app the patient authorizes to retrieve the patient's own health data, including clinical records and prior authorizations."
+  },
+  {
+    "type": "davinci_pdex_payer_to_payer_single_endpoint",
+    "ig_url": "https://hl7.org/fhir/us/davinci-pdex/",
+    "documentation": "The responding payer's FHIR base URL for another payer to match one member using HRex $member-match and retrieve that member's health data with the member's authorization."
+  },
+  {
+    "type": "davinci_pdex_payer_to_payer_bulk_endpoint",
+    "ig_url": "https://hl7.org/fhir/us/davinci-pdex/",
+    "documentation": "The responding payer's FHIR base URL for another payer to match members using $bulk-member-match and retrieve data for the matched group using $davinci-data-export. Use this type even when the bulk request covers one member."
+  },
+  {
+    "type": "davinci_pdex_member_matching_endpoint",
+    "ig_url": "https://hl7.org/fhir/us/davinci-pdex/",
+    "documentation": "Payers usually offer member matching at their provider-to-payer or payer-to-payer FHIR base URLs. This endpoint type lets clients discover a member matching service hosted at a separate FHIR base URL. If member matching is unavailable through the other payer endpoint URLs for a given exchange, the payer MUST publish the member matching service's FHIR base URL under this endpoint type."
   },
   {
     "type": "davinci_pdex_formulary_endpoint",
