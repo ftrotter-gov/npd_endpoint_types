@@ -1,21 +1,19 @@
-## Generating code.json using cookiecutter
+# Generating code.json
 
-Follow the instructions below to generate your repository's `code.json` file using cookiecutter:
+[Cookiecutter defaults](cookiecutter.json) identify this project and describe
+the endpoint data. Review the defaults before generating an inventory record,
+including the project status, agency group, and classification.
 
-0. _Prerequisites_
-  - python
-  - [cookiecutter](https://github.com/cookiecutter/cookiecutter)
+Use a temporary copy of the repository with its Git history. The
+[post-generation hook](hooks/post_gen_project.py) removes the template
+directory and moves the generated `code.json` to the repository root.
 
-1. In `cookiecutter.json`, please fill in the values for the following fields:
-  - `project_name`
-  - `project_repo_name`
-  - `project_org`
+From the temporary copy's `.github` directory, run the following command with
+[Cookiecutter](https://github.com/cookiecutter/cookiecutter) installed.
 
-2. In the `.github` directory, run the following command:
-```
+```sh
 cookiecutter . --directory=codejson
 ```
 
-3. Enter information about the repository. This metadata will be stored in the `code.json` file.
-
-4. `code.json` is successfully generated in repository!
+Check the generated repository links, usage counts, and project metadata
+before copying `code.json` back to the working tree.

@@ -1,95 +1,94 @@
-# {{ cookiecutter.project_name }}
+# NPD Endpoint Types
 
-{{ cookiecutter.project_description }}
+[Browse the endpoint types](endpoint_types.json) · [Download the raw JSON](https://raw.githubusercontent.com/ftrotter-gov/npd_endpoint_types/main/endpoint_types.json)
 
 ## About the Project
 
-**{project_statement}**
+An endpoint type names what a service does. A payer might publish one URL
+for searching its provider directory and another for downloading the entire
+directory. The two services have different type names, even when they use
+the same implementation guide.
 
-<!---
-### Project Vision
-**{project vision}** -->
+This repository maintains a shared list of endpoint types for the National
+Provider Directory (NPD) project and the [Federated Payer Identifier (FPI) prototype](https://github.com/ftrotter-gov/FederatedPayerIdentifier).
+The names start with the HL7 Da Vinci HRex
+[Endpoint Name ValueSet](https://www.hl7.org/fhir/us/davinci-hrex/en/ValueSet-hrex-endpoint-name.html)
+and also cover services from other guides and non-FHIR file formats.
 
-<!--
-### Project Mission
-**{project mission}** -->
+## Reading the file
 
-<!--
-### Agency Mission
-TODO: Good to include since this is an agency-led project -->
+[`endpoint_types.json`](endpoint_types.json) is an array of objects. Each
+object describes one endpoint family.
 
-<!--
-### Team Mission
-TODO: Good to include since this is an agency-led project -->
+| Field | Meaning |
+| --- | --- |
+| `type` | Unique name for the family, without a version or profile suffix. Use this field for lookups. |
+| `ig_url` | Link to the implementation guide or a project reference for a format without a guide. Several types can share a guide. |
+| `documentation` | Description of what the service provides and who uses it. |
 
-<!--
-## Core Team
+For example, search for `davinci_pdex_provider_directory_endpoint` to find
+the query service. The corresponding download has its own entry in the file.
 
-A list of core team members responsible for the code and documentation in this repository can be found in [COMMUNITY.md](COMMUNITY.md).
--->
+```json
+{
+  "type": "davinci_pdex_provider_directory_endpoint_all_at_once",
+  "ig_url": "https://hl7.org/fhir/us/davinci-pdex-plan-net/",
+  "documentation": "A bulk download URL for the payer's complete provider network directory delivered as a pre-generated NDJSON archive, intended for consumers who need the full dataset rather than incremental queries."
+}
+```
 
-<!--
-## Repository Structure
+## Using a type in a payer index
 
-TODO: Including the repository structure helps viewers quickly understand the project layout. Using the "tree -d" command can be a helpful way to generate this information, but, be sure to update it as the project evolves and changes over time.
+In a [payer well-known index](https://github.com/ftrotter-gov/FederatedPayerIdentifier/blob/main/WellKnownFileFormat.md),
+the key identifies the endpoint family and can include a protocol version
+and profile. The value gives the payer's service URL. This excerpt from the
+[example index](https://github.com/ftrotter-gov/FederatedPayerIdentifier/blob/main/example_wellknown_payer_index.json)
+shows both directory services for one plan group.
 
-**{list directories and descriptions}**
+```json
+{
+  "plan_endpoints": {
+    "davinci_pdex_provider_directory_endpoint#1.1": "http://example.org/foo/bar/provider-directory",
+    "davinci_pdex_provider_directory_endpoint_all_at_once#1.1": "http://example.org/foo/bar/provider-directory/all_at_once.ndjson.zip"
+  }
+}
+```
 
-TODO: Add a 'table of contents" for your documentation. Tier 0/1 projects with simple README.md files without many sections may or may not need this, but it is still extremely helpful to provide "bookmark" or "anchor" links to specific sections of your file to be referenced in tickets, docs, or other communication channels.
+To look up either key, take the part before `#` and match it to `type`.
+Keep the full key when resolving the URL. For example, the two keys
+`carin_bluebutton_endpoint#1.0` and `carin_bluebutton_endpoint#1.0_uscore3.1`
+belong to the same family and can point to different services.
 
-**{list of .md at top directory and descriptions}**
+The [FPI specification](https://github.com/ftrotter-gov/FederatedPayerIdentifier/blob/main/FederatedPayerIdentifierSpecification.md#82-key-grammar)
+defines how keys work at the index and plan group levels. It also describes
+separate sandbox objects and developer links such as registration URLs.
 
--->
+## Community
 
-<!---
-## Local Development
-
- TODO - with example below:
-This project is monorepo with several apps. Please see the [api](./api/README.md) and [frontend](./frontend/README.md) READMEs for information on spinning up those projects locally. Also see the project [documentation](./documentation) for more info.
--->
-
-<!--
-## Coding Style and Linters
-
-TODO - Add the repo's linting and code style guidelines
-
-Each application has its own linting and testing guidelines. Lint and code tests are run on each commit, so linters and tests should be run locally before committing.
- -->
-
-<!---
-## Branching Model
-
-TODO - with example below:
-This project follows [trunk-based development](https://trunkbaseddevelopment.com/), which means:
-
-* Make small changes in [short-lived feature branches](https://trunkbaseddevelopment.com/short-lived-feature-branches/) and merge to `main` frequently.
-* Be open to submitting multiple small pull requests for a single ticket (i.e. reference the same ticket across multiple pull requests).
-* Treat each change you merge to `main` as immediately deployable to production. Do not merge changes that depend on subsequent changes you plan to make, even if you plan to make those changes shortly.
-* Ticket any unfinished or partially finished work.
-* Tests should be written for changes introduced, and adhere to the text percentage threshold determined by the project.
-
-This project uses **continuous deployment** using [Github Actions](https://github.com/features/actions) which is configured in the [./github/workflows](.github/workflows) directory.
-
-Pull-requests are merged to `main` and the changes are immediately deployed to the development environment. Releases are created to push changes to production.
--->
+To propose a type or correct an entry, [open an issue](https://github.com/ftrotter-gov/npd_endpoint_types/issues)
+or submit a pull request. Include the type name, a link to the relevant
+guide or format, and a short description of the use case. See the
+[contribution guide](CONTRIBUTING.md) for a local validation check and
+[COMMUNITY.md](COMMUNITY.md) for project contacts.
 
 ## Policies
 
 ### Open Source Policy
 
-We adhere to the [CMS Open Source Policy](https://github.com/CMSGov/cms-open-source-policy). If you have any questions, just [shoot us an email](mailto:opensource@cms.hhs.gov).
+We adhere to the [CMS Open Source Policy](https://github.com/CMSGov/cms-open-source-policy). Send questions to [opensource@cms.hhs.gov](mailto:opensource@cms.hhs.gov).
 
 ### Security and Responsible Disclosure Policy
 
-_Submit a vulnerability:_ Vulnerability reports can be submitted through [Bugcrowd](https://bugcrowd.com/cms-vdp). Reports may be submitted anonymously. If you share contact information, we will acknowledge receipt of your report within 3 business days.
+Report vulnerabilities through [Bugcrowd](https://bugcrowd.com/cms-vdp).
+Reports may be submitted anonymously. If you share contact information, we
+will acknowledge receipt of your report within 3 business days. See
+[SECURITY.md](SECURITY.md) for reporting guidance.
 
 ### Software Bill of Materials (SBOM)
 
-A Software Bill of Materials (SBOM) is a formal record containing the details and supply chain relationships of various components used in building software.
-
-In the spirit of [Executive Order 14028 - Improving the Nation's Cyber Security](https://www.gsa.gov/technology/it-contract-vehicles-and-purchasing-programs/information-technology-category/it-security/executive-order-14028), a SBOM for this repository is provided here: https://github.com/{{ cookiecutter.project_org }}/{{ cookiecutter.project_repo_name }}/network/dependencies.
-
-For more information and resources about SBOMs, visit: https://www.cisa.gov/sbom.
+The endpoint list is a static JSON file with no runtime dependencies. See the
+[GitHub dependency graph](https://github.com/ftrotter-gov/npd_endpoint_types/network/dependencies)
+for repository dependencies.
 
 ## Public domain
 

@@ -38,7 +38,7 @@
             "globsAny": ["README.md"],
             "nocase": true,
             "file-name": "README.md",
-            "file-content": "# {name_of_project_here} \n<!-- This should be 1-3 sentence short description of the project that can be used as a 'one-liner' to describe the repo. A best practice is using this same language as the official 'description' on a GitHub repo landing page. --> \n"
+            "file-content": "# NPD Endpoint Types\n\nA list of healthcare endpoint types, their implementation guides, and the services they describe.\n"
         }
       }
     },
@@ -123,7 +123,7 @@
           "content": "About the Project",
           "flags": "i",
           "file-name": "README.md",
-          "file-content": "## About the Project \n<!-- This should be a longer-form description of the project. It can include history, background, details, problem statements, links to design documents or other supporting materials, or any other information/context that a user or contributor might be interested in. --> \n"
+          "file-content": "## About the Project\n\nNPD Endpoint Types provides a JSON list of endpoint families for healthcare data exchange. Each entry pairs a unique type name with a reference URL and a description of the service. The README shows how to look up a type from a Federated Payer Identifier well-known index and distinguish a payer’s service URL from the implementation guide.\n"
         }
       }
     },
@@ -201,7 +201,7 @@
           "content": "Documentation Index",
           "flags": "i",
           "file-name": "README.md",
-          "file-content": "## Documentation Index \n<!-- TODO: This is a like a 'table of contents' for your documentation. Tier 0/1 projects with simple README.md files without many sections may or may not need this, but it is still extremely helpful to provide 'bookmark' or 'anchor' links to specific sections of your file to be referenced in tickets, docs, or other communication channels. --> \n **{list of .md at top directory and descriptions}** \n"
+          "file-content": "## Documentation Index\n\nSee the [endpoint types](endpoint_types.json) and [project contacts](COMMUNITY.md).\n"
         }
       }
     },
@@ -214,7 +214,7 @@
           "content": "Repository Structure",
           "flags": "i",
           "file-name": "README.md",
-          "file-content": "## Repository Structure \n<!-- TODO: Using the 'tree -d' command can be a helpful way to generate this information, but, be sure to update it as the project evolves and changes over time. --> \n <!--TREE START--><!--TREE END--> \n **{list directories and descriptions}** \n"
+          "file-content": "## Repository Structure\n\nThe root directory contains [endpoint_types.json](endpoint_types.json), the list of endpoint families.\n"
         }
       }
     },
@@ -305,7 +305,7 @@
           "content": "Community",
           "flags": "i",
           "file-name": "README.md",
-          "file-content": "## Community \nThe {name_of_project_here} team is taking a community-first and open source approach to the product development of this tool. We believe government software should be made in the open and be built and licensed such that anyone can download the code, run it themselves without paying money to third parties or using proprietary software, and use it as they will.\n\nWe know that we can learn from a wide variety of communities, including those who will use or will be impacted by the tool, who are experts in technology, or who have experience with similar technologies deployed in other spaces. We are dedicated to creating forums for continuous conversation and feedback to help shape the design and development of the tool.\n\nWe also recognize capacity building as a key part of involving a diverse open source community. We are doing our best to use accessible language, provide technical and process documents, and offer support to community members with a wide variety of backgrounds and skillsets. \n"
+          "file-content": "## Community\n\nTo propose a type or correct an entry, [open an issue](https://github.com/ftrotter-gov/npd_endpoint_types/issues)\nor submit a pull request. Include the type name, a link to the relevant\nguide or format, and a short description of the use case. See\n[COMMUNITY.md](COMMUNITY.md) for project contacts.\n"
         }
       }
     },
@@ -331,7 +331,7 @@
           "content": "Governance",
           "flags": "i",
           "file-name": "README.md",
-          "file-content": "## Governance \n<!-- TODO: Make a short statement about how the project is governed (formally, or informally) and link to the GOVERNANCE.md file.-->\nInformation about how the {{ cookiecutter.project_name }} community is governed may be found in [GOVERNANCE.md](GOVERNANCE.md). \n"
+          "file-content": "## Governance\n\nSee [COMMUNITY.md](COMMUNITY.md) for NPD Endpoint Types project contacts.\n"
         }
       }
     },
@@ -344,7 +344,7 @@
           "content": "Feedback",
           "flags": "i",
           "file-name": "README.md",
-          "file-content": "## Feedback \nIf you have ideas for how we can improve or add to our capacity building efforts and methods for welcoming people into our community, please let us know at **{contact_email}**. If you would like to comment on the tool itself, please let us know by filing an **issue on our GitHub repository.** \n"
+          "file-content": "## Feedback\n\n[Open an issue](https://github.com/ftrotter-gov/npd_endpoint_types/issues) to propose changes to the list. Send open source policy questions to opensource@cms.hhs.gov.\n"
         }
       }
     },
@@ -422,7 +422,7 @@
         "content": "Software Bill of Materials",
         "flags": "i",
         "file-name": "README.md",
-        "file-content": "### Software Bill of Materials (SBOM) \nA Software Bill of Materials (SBOM) is a formal record containing the details and supply chain relationships of various components used in building software.\nIn the spirit of [Executive Order 14028 - Improving the Nation's Cyber Security](https://www.gsa.gov/technology/it-contract-vehicles-and-purchasing-programs/information-technology-category/it-security/executive-order-14028), a SBOM for this repository is provided here: https://github.com/{repo_org}/{repo_name}/network/dependencies.\nFor more information and resources about SBOMs, visit: https://www.cisa.gov/sbom."
+        "file-content": "### Software Bill of Materials (SBOM)\n\nThe endpoint list is a static JSON file with no runtime dependencies. See the\n[GitHub dependency graph](https://github.com/ftrotter-gov/npd_endpoint_types/network/dependencies)\nfor repository dependencies.\n"
         }
       }
     },
@@ -500,7 +500,7 @@
           "content": "Workflow and Branching",
           "flags": "i",
           "file-name": "CONTRIBUTING.md",
-          "file-content": "### Workflow and Branching \n<!--- TODO: Workflow Example\nWe follow the [GitHub Flow Workflow](https://guides.github.com/introduction/flow/)\n1.  Fork the project\n2.  Check out the `main` branch\n3.  Create a feature branch\n4.  Write code and tests for your change\n5.  From your branch, make a pull request against `{{ cookiecutter.project_org }}/{{ cookiecutter.project_repo_name }}/main`\n6.  Work with repo maintainers to get your change reviewed\n7.  Wait for your change to be pulled into `{{ cookiecutter.project_org }}/{{ cookiecutter.project_repo_name }}/main`\n8.  Delete your feature branch\n-->\n"
+          "file-content": "### Workflow and Branching\n\nCreate a branch for your changes and open a pull request against the `main` branch of [ftrotter-gov/npd_endpoint_types](https://github.com/ftrotter-gov/npd_endpoint_types).\n"
         }
       }
     },
@@ -591,7 +591,7 @@
           "content": "Documentation",
           "flags": "i",
           "file-name": "CONTRIBUTING.md",
-          "file-content": "## Documentation \n<!-- TODO: Documentation Example \nWe also welcome improvements to the project documentation or to the existing docs. Please file an [issue](https://github.com/{{ cookiecutter.project_org }}/{{ cookiecutter.project_repo_name }}/issues).\n --> \n"
+          "file-content": "## Documentation\n\nTo suggest a change to the documentation, [open an issue](https://github.com/ftrotter-gov/npd_endpoint_types/issues).\n"
           }
       }
     },
@@ -695,7 +695,7 @@
           "content": "Project Members",
           "flags": "i",
           "file-name": "COMMUNITY.md",
-          "file-content": "## Project Members \n<!-- TODO: Who are the points of contact in your project who are responsible/accountable for the project? This can often be an engineering or design manager or leader, who may or may not be the primary maintainers of the project. \n Roles to include, but not limited to: Project Owner, Technical Lead, Developers/Contributors, Community Manager, Security Team, Policy Advisor, Contracting Officer's Representative, Compliance Officer, Procurement Officer --> \n\n{{ cookiecutter.project_repo_name }} is supported by a dedicated team of individuals fulfilling various roles to ensure its success, security, and alignment with government standards and agency goals.\n\n| Role   | Name    | Affiliation    |\n| :----- | :------ | :------------- |\n| {role} | {names} | {affiliations} |\n"
+          "file-content": "## Project Members\n\n| Role | Name | Affiliation |\n| --- | --- | --- |\n| Initial Developer | Fred Trotter | CMS |\n"
         }           
       }
     },
