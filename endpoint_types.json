@@ -88,5 +88,355 @@
     "type": "uv_smart_scheduling_links_endpoint",
     "ig_url": "https://hl7.org/fhir/uv/smart-scheduling-links/",
     "documentation": "SMART Scheduling Links is a standards-based specification enabling patients to: find appointment slots using an appointment booking tool of their choice, searching by geography, specialty, health system, etc. Then links deeper to allow the appointment to be made."
+  },
+  {
+    "type": "fhir_provider_to_provider_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhFhirEndpointUseCaseCS.html",
+    "documentation": "A FHIR service that a healthcare provider advertises for exchanging clinical information with other providers. Advertise specific workflows separately when available."
+  },
+  {
+    "type": "direct_provider_to_provider_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-provider-provider-data-exchange",
+    "documentation": "A Direct address that a healthcare provider advertises for receiving general clinical messages from other providers. A sender can use this address without selecting a specific workflow such as a referral."
+  },
+  {
+    "type": "direct_patient_access_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-patient-access",
+    "documentation": "A Direct address for patients to request or receive their own health information."
+  },
+  {
+    "type": "direct_care_case_manager_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-care-case-manager",
+    "documentation": "A Direct address for exchanging case information with a care manager or case manager."
+  },
+  {
+    "type": "direct_care_coordination_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-care-coordination",
+    "documentation": "A care team's Direct address for coordinating the services a patient receives across care settings."
+  },
+  {
+    "type": "direct_advanced_eob_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-advanced-eob",
+    "documentation": "A Direct address for exchanging advance explanations of benefits for planned care."
+  },
+  {
+    "type": "direct_coverage_requirements_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-coverage-requirements-discovery-crd",
+    "documentation": "A Direct address for asking about coverage requirements for a proposed item or service."
+  },
+  {
+    "type": "direct_documentation_templates_and_rules_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-documentation-templates-rules-dtr",
+    "documentation": "A Direct address for exchanging documentation templates and rules for a coverage request."
+  },
+  {
+    "type": "direct_prior_authorization_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-prior-authorization",
+    "documentation": "A Direct address for exchanging prior authorization requests, supporting documents or decisions."
+  },
+  {
+    "type": "direct_formulary_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-formulary",
+    "documentation": "A Direct address for exchanging information about a plan's covered drugs and formulary restrictions."
+  },
+  {
+    "type": "direct_prescriptions_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-prescriptions",
+    "documentation": "A Direct address for correspondence about prescriptions, such as a request for clarification."
+  },
+  {
+    "type": "direct_item_service_prices_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-item-service-price-transparency",
+    "documentation": "A Direct address for exchanging pricing information about specific items or services."
+  },
+  {
+    "type": "direct_good_faith_estimates_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-patient-cost-transparency-gfe",
+    "documentation": "A Direct address for exchanging estimates of a patient's expected costs for care."
+  },
+  {
+    "type": "direct_quality_measure_reporting_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-quality-measure-reporting",
+    "documentation": "A Direct address for submitting or exchanging quality measure reports."
+  },
+  {
+    "type": "direct_adverse_event_reporting_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-adverse-event-reporting",
+    "documentation": "A Direct address for sending reports of adverse events to the designated recipient."
+  },
+  {
+    "type": "direct_notifications_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-notifications",
+    "documentation": "A Direct address for delivering event notices to a recipient or service."
+  },
+  {
+    "type": "direct_adt_notifications_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-adt-notifications",
+    "documentation": "A Direct address for delivering patient admission, discharge and transfer notifications."
+  },
+  {
+    "type": "direct_scheduling_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-scheduling",
+    "documentation": "A Direct address for requesting or coordinating appointments."
+  },
+  {
+    "type": "direct_release_of_information_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-release-of-information",
+    "documentation": "A Direct address for submitting or handling requests to release health information."
+  },
+  {
+    "type": "direct_medical_records_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-medical-records",
+    "documentation": "A Direct address for exchanging patient records and clinical documents."
+  },
+  {
+    "type": "direct_administrative_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-administrative",
+    "documentation": "A Direct address for administrative correspondence with an organization."
+  },
+  {
+    "type": "direct_support_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-support",
+    "documentation": "A Direct address for requesting customer service or technical assistance."
+  },
+  {
+    "type": "direct_billing_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-billing",
+    "documentation": "A Direct address for questions about bills, charges or account corrections."
+  },
+  {
+    "type": "direct_referrals_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-referrals",
+    "documentation": "A Direct address for sending patient referrals and accompanying clinical information."
+  },
+  {
+    "type": "direct_transitions_of_care_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-transfer-transition-of-care",
+    "documentation": "A Direct address for sharing handoff information when a patient transfers between care settings."
+  },
+  {
+    "type": "direct_provider_directory_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-provider-directory",
+    "documentation": "A Direct address for submitting or resolving provider directory corrections."
+  },
+  {
+    "type": "direct_care_plan_review_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-care-plans-review-or-approval",
+    "documentation": "A Direct address for sending a care plan for review or approval."
+  },
+  {
+    "type": "direct_public_health_reporting_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-public-health-reporting",
+    "documentation": "A Direct address for submitting public health reports to a designated recipient."
+  },
+  {
+    "type": "direct_payments_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/CodeSystem-NdhDirectTrustEndpointUsecaseCS.html#NdhDirectTrustEndpointUsecaseCS-payers-and-payments",
+    "documentation": "A Direct address for payer correspondence about payments and remittances."
+  },
+  {
+    "type": "ihe_provider_to_provider_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html",
+    "documentation": "An endpoint that a healthcare provider advertises for clinical exchange with other providers using IHE transactions. Use the accompanying profile, actor and transaction details to determine how to connect."
+  },
+  {
+    "type": "ihe_xca_iti18_initiating_gateway_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCA-InitGateway-Query",
+    "documentation": "Route a registry query through an initiating gateway (XCA ITI-18, synchronous)."
+  },
+  {
+    "type": "ihe_xca_iti43_initiating_gateway_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCA-InitGateway-Retrieve",
+    "documentation": "Retrieve documents through an initiating gateway (XCA ITI-43, synchronous)."
+  },
+  {
+    "type": "ihe_xca_iti18_initiating_gateway_async_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCA-InitGateway-Query-Async",
+    "documentation": "Route a registry query through an initiating gateway (XCA ITI-18, asynchronous request)."
+  },
+  {
+    "type": "ihe_xca_iti43_initiating_gateway_async_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCA-InitGateway-Retrieve-Async",
+    "documentation": "Retrieve documents through an initiating gateway (XCA ITI-43, asynchronous request)."
+  },
+  {
+    "type": "ihe_xca_iti38_initiating_gateway_async_response_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCA-InitGateway-Query-AsyncResponse",
+    "documentation": "Deliver a cross-gateway query response to the initiating gateway (XCA ITI-38, asynchronous response)."
+  },
+  {
+    "type": "ihe_xca_iti39_initiating_gateway_async_response_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCA-InitGateway-Retrieve-AsyncResponse",
+    "documentation": "Deliver a cross-gateway retrieval response to the initiating gateway (XCA ITI-39, asynchronous response)."
+  },
+  {
+    "type": "ihe_xca_iti38_responding_gateway_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCA-RespGateway-Query",
+    "documentation": "Query a responding gateway for documents in its community (XCA ITI-38, synchronous)."
+  },
+  {
+    "type": "ihe_xca_iti39_responding_gateway_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCA-RespGateway-Retrieve",
+    "documentation": "Retrieve documents from a responding gateway (XCA ITI-39, synchronous)."
+  },
+  {
+    "type": "ihe_xca_iti38_responding_gateway_async_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCA-RespGateway-Query-Async",
+    "documentation": "Query a responding gateway for documents in its community (XCA ITI-38, asynchronous request)."
+  },
+  {
+    "type": "ihe_xca_iti39_responding_gateway_async_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCA-RespGateway-Retrieve-Async",
+    "documentation": "Retrieve documents from a responding gateway (XCA ITI-39, asynchronous request)."
+  },
+  {
+    "type": "ihe_xcpd_iti55_initiating_gateway_async_response_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCPD-InitGateway-PatientDiscovery-AsyncResponse",
+    "documentation": "Deliver a patient discovery response to the initiating gateway (XCPD ITI-55, asynchronous response)."
+  },
+  {
+    "type": "ihe_xcpd_iti55_responding_gateway_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCPD-RespGateway-PatientDiscovery",
+    "documentation": "Ask a responding gateway to find a matching patient in its community (XCPD ITI-55, synchronous)."
+  },
+  {
+    "type": "ihe_xcpd_iti55_responding_gateway_async_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XCPD-RespGateway-PatientDiscovery-Async",
+    "documentation": "Ask a responding gateway to find a matching patient in its community (XCPD ITI-55, asynchronous request)."
+  },
+  {
+    "type": "ihe_xds_iti8_registry_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Registry-Feed",
+    "documentation": "Feed patient identity updates to a document registry (XDS ITI-8, synchronous)."
+  },
+  {
+    "type": "ihe_xds_iti44_registry_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Registry-Feed-v3",
+    "documentation": "Feed HL7 v3 patient identity updates to a document registry (XDS ITI-44, synchronous)."
+  },
+  {
+    "type": "ihe_xds_iti42_registry_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Registry-Register",
+    "documentation": "Register document metadata with a registry (XDS ITI-42, synchronous)."
+  },
+  {
+    "type": "ihe_xds_iti18_registry_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Registry-Query",
+    "documentation": "Query the registry for document metadata (XDS ITI-18, synchronous)."
+  },
+  {
+    "type": "ihe_xds_iti61_registry_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Registry-RegOnDemand",
+    "documentation": "Register an on-demand document entry with a registry (XDS ITI-61, synchronous)."
+  },
+  {
+    "type": "ihe_xds_iti42_registry_async_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Registry-Register-Async",
+    "documentation": "Register document metadata with a registry (XDS ITI-42, asynchronous request)."
+  },
+  {
+    "type": "ihe_xds_iti18_registry_async_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Registry-Query-Async",
+    "documentation": "Query the registry for document metadata (XDS ITI-18, asynchronous request)."
+  },
+  {
+    "type": "ihe_xds_iti61_registry_async_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Registry-RegOnDemand-Async",
+    "documentation": "Register an on-demand document entry with a registry (XDS ITI-61, asynchronous request)."
+  },
+  {
+    "type": "ihe_xds_iti41_repository_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Repository-ProvideReg",
+    "documentation": "Submit a document set to a repository for storage and registration (XDS ITI-41, synchronous)."
+  },
+  {
+    "type": "ihe_xds_iti43_repository_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Repository-Retrieve",
+    "documentation": "Retrieve a document set from a repository or integrated source/repository (XDS ITI-43, synchronous)."
+  },
+  {
+    "type": "ihe_xds_iti41_repository_async_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Repository-ProvideReg-Async",
+    "documentation": "Submit a document set to a repository for storage and registration (XDS ITI-41, asynchronous request)."
+  },
+  {
+    "type": "ihe_xds_iti43_repository_async_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Repository-Retrieve-Async",
+    "documentation": "Retrieve a document set from a repository or integrated source/repository (XDS ITI-43, asynchronous request)."
+  },
+  {
+    "type": "ihe_xds_iti42_repository_async_response_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Repository-Register-AsyncResponse",
+    "documentation": "Deliver a document registration response to the repository (XDS ITI-42, asynchronous response)."
+  },
+  {
+    "type": "ihe_xds_iti43_on_demand_source_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-OnDemandSource-Retrieve",
+    "documentation": "Retrieve documents from an on-demand document source (XDS ITI-43, synchronous)."
+  },
+  {
+    "type": "ihe_xds_iti43_on_demand_source_async_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-OnDemandSource-Retrieve-Async",
+    "documentation": "Retrieve documents from an on-demand document source (XDS ITI-43, asynchronous request)."
+  },
+  {
+    "type": "ihe_xds_iti61_on_demand_source_async_response_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-OnDemandSource-RegOnDemand-AsyncResponse",
+    "documentation": "Deliver a registration response to the on-demand source (XDS ITI-61, asynchronous response)."
+  },
+  {
+    "type": "ihe_xds_iti41_document_source_async_response_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Source-ProvideReg-AsyncResponse",
+    "documentation": "Deliver a submission response to the document source (XDS ITI-41, asynchronous response)."
+  },
+  {
+    "type": "ihe_xds_iti18_document_consumer_async_response_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Consumer-Query-AsyncResponse",
+    "documentation": "Deliver a registry query response to the document consumer (XDS ITI-18, asynchronous response)."
+  },
+  {
+    "type": "ihe_xds_iti43_document_consumer_async_response_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDS-Consumer-Retrieve-AsyncResponse",
+    "documentation": "Deliver a document retrieval response to the document consumer (XDS ITI-43, asynchronous response)."
+  },
+  {
+    "type": "ihe_pdq_iti21_demographics_supplier_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-PDQ-Supplier-Query",
+    "documentation": "Query the patient demographics supplier for matching patients (PDQ ITI-21, synchronous)."
+  },
+  {
+    "type": "ihe_pdq_iti22_demographics_supplier_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-PDQ-Supplier-VisitQuery",
+    "documentation": "Query the patient demographics supplier for patients and visits (PDQ ITI-22, synchronous)."
+  },
+  {
+    "type": "ihe_pix_iti8_identifier_manager_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-PIX-Xmanager-Feed",
+    "documentation": "Send a patient identity feed to the identifier cross-reference manager (PIX ITI-8, synchronous)."
+  },
+  {
+    "type": "ihe_pix_iti30_identifier_manager_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-PIX-Xmanager-Feed-v3",
+    "documentation": "Send HL7 v3 patient identity updates to the identifier cross-reference manager (PIX ITI-30, synchronous)."
+  },
+  {
+    "type": "ihe_pix_iti9_identifier_manager_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-PIX-Xmanager-Query",
+    "documentation": "Query the cross-reference manager for patient identifiers across domains (PIX ITI-9, synchronous)."
+  },
+  {
+    "type": "ihe_pix_iti10_identifier_consumer_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-PIX-Consumer",
+    "documentation": "Send a patient identifier cross-reference update to the subscribing consumer (PIX ITI-10, synchronous)."
+  },
+  {
+    "type": "ihe_xdr_iti41_document_recipient_sync_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-XDR-Recipient-ProvideReg",
+    "documentation": "Send a document set directly to a designated recipient (XDR ITI-41, synchronous)."
+  },
+  {
+    "type": "ihe_mhd_iti65_document_recipient_endpoint",
+    "ig_url": "https://build.fhir.org/ig/HL7/fhir-us-ndh/en/ValueSet-EndpointIheSpecificConnectionTypeVS.html#x-https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes-MHD-Recipient-ProvideReg",
+    "documentation": "Provide a document bundle to a mobile document sharing recipient (MHD ITI-65)."
   }
 ]

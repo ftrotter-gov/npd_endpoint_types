@@ -1,0 +1,456 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "NpdEndpointCapabilityCS",
+  "id": "npd-endpoint-capability",
+  "title": "NPD Endpoint Capability Codes",
+  "description": "Service codes from endpoint_types.json. Advertised versions and profiles are separate qualifiers.",
+  "version": "0.4.0",
+  "url": "https://directory.cms.gov/fhir/CodeSystem/npd-endpoint-capability",
+  "concept": [
+    {
+      "code": "davinci_crd_hook_endpoint",
+      "display": "Da Vinci CRD Hook",
+      "definition": "A CDS Hooks endpoint used by payers to return real-time coverage requirements and prior authorization guidance to providers at the point of care within their EHR workflow."
+    },
+    {
+      "code": "davinci_dtr_qpackage_endpoint",
+      "display": "Da Vinci DTR Questionnaire Package",
+      "definition": "A FHIR endpoint that delivers payer-defined SMART on FHIR apps and Questionnaire packages to providers, enabling automated population of prior authorization and documentation forms directly within the EHR."
+    },
+    {
+      "code": "davinci_pas_submission_endpoint",
+      "display": "Da Vinci PAS Submission",
+      "definition": "A FHIR endpoint that allows providers to submit prior authorization requests to payers in real time using X12 278 transactions wrapped in FHIR Bundles."
+    },
+    {
+      "code": "davinci_cdex_attachsubmit_endpoint",
+      "display": "Da Vinci CDex Attachment Submission",
+      "definition": "A FHIR endpoint that allows providers to submit clinical documentation (attachments) to payers in response to solicited or unsolicited requests, supporting claims and prior authorization workflows."
+    },
+    {
+      "code": "davinci_pdex_provider_directory_endpoint",
+      "display": "Da Vinci PDex Provider Directory",
+      "definition": "A FHIR RESTful endpoint exposing the payer's provider network directory, including practitioners, organizations, locations, and insurance plans, queryable one resource at a time."
+    },
+    {
+      "code": "davinci_pdex_provider_directory_endpoint_all_at_once",
+      "display": "Da Vinci PDex Provider Directory All at Once",
+      "definition": "A bulk download URL for the payer's complete provider network directory delivered as a pre-generated NDJSON archive, intended for consumers who need the full dataset rather than incremental queries."
+    },
+    {
+      "code": "davinci_pdex_provider_to_payer_single_endpoint",
+      "display": "Da Vinci PDex Provider to Payer Single",
+      "definition": "The payer's FHIR base URL for a treating provider or its EHR to match an individual patient and retrieve that patient's health data. Use this for individual access such as HRex $member-match followed by patient-specific queries."
+    },
+    {
+      "code": "davinci_pdex_provider_to_payer_bulk_endpoint",
+      "display": "Da Vinci PDex Provider to Payer Bulk",
+      "definition": "The payer's FHIR base URL for a provider to retrieve data for a group of patients. In PDex Provider Access v2, the provider uses $provider-member-match with treatment attestations and then $davinci-data-export. Use this type even when the group contains one patient."
+    },
+    {
+      "code": "davinci_pdex_patient_to_payer_endpoint",
+      "display": "Da Vinci PDex Patient to Payer",
+      "definition": "The payer's Patient Access FHIR base URL for a patient or an app the patient authorizes to retrieve the patient's own health data, including clinical records and prior authorizations."
+    },
+    {
+      "code": "davinci_pdex_payer_to_payer_single_endpoint",
+      "display": "Da Vinci PDex Payer to Payer Single",
+      "definition": "The responding payer's FHIR base URL for another payer to match one member using HRex $member-match and retrieve that member's health data with the member's authorization."
+    },
+    {
+      "code": "davinci_pdex_payer_to_payer_bulk_endpoint",
+      "display": "Da Vinci PDex Payer to Payer Bulk",
+      "definition": "The responding payer's FHIR base URL for another payer to match members using $bulk-member-match and retrieve data for the matched group using $davinci-data-export. Use this type even when the bulk request covers one member."
+    },
+    {
+      "code": "davinci_pdex_member_matching_endpoint",
+      "display": "Da Vinci PDex Member Matching",
+      "definition": "Payers usually offer member matching at their provider-to-payer or payer-to-payer FHIR base URLs. This endpoint type lets clients discover a member matching service hosted at a separate FHIR base URL. If member matching is unavailable through the other payer endpoint URLs for a given exchange, the payer MUST publish the member matching service's FHIR base URL under this endpoint type."
+    },
+    {
+      "code": "davinci_pdex_formulary_endpoint",
+      "display": "Da Vinci PDex Formulary",
+      "definition": "A FHIR endpoint that exposes a payer's drug formulary, including covered medications, tiers, cost-sharing details, and coverage restrictions for a given insurance plan."
+    },
+    {
+      "code": "carin_bluebutton_endpoint",
+      "display": "CARIN Blue Button",
+      "definition": "A FHIR endpoint that provides patients with consumer-directed access to their adjudicated claims, encounter, and pharmacy data held by the payer, following the CARIN Alliance Blue Button 2.0 standard."
+    },
+    {
+      "code": "carin_rtpbc_member_endpoint",
+      "display": "CARIN Real-Time Pharmacy Benefit Check — Member",
+      "definition": "A FHIR endpoint that allows patients to query their real-time pharmacy benefit cost and coverage information, including out-of-pocket costs and formulary alternatives, directly from the payer."
+    },
+    {
+      "code": "carin_rtpbc_provider_endpoint",
+      "display": "CARIN Real-Time Pharmacy Benefit Check — Provider",
+      "definition": "A FHIR endpoint that allows providers and pharmacies to query a patient's real-time pharmacy benefit information on behalf of the member, enabling accurate cost and coverage decisions at the point of prescribing or dispensing."
+    },
+    {
+      "code": "cms_provider_directory_machine_readable_format_endpoint",
+      "display": "CMS Provider Directory Machine Readable Format",
+      "definition": "A URL pointing to a provider directory published in the machine-readable JSON file format that was first used to report payer data to healthcare.gov, and later adopted for use in Medicare Advantage. This is not a FHIR format and has no HL7 implementation guide, so the ig_url refers to the Federated Payer Identifier repository instead."
+    },
+    {
+      "code": "uv_smart_scheduling_links_endpoint",
+      "display": "UV SMART Scheduling Links",
+      "definition": "SMART Scheduling Links is a standards-based specification enabling patients to: find appointment slots using an appointment booking tool of their choice, searching by geography, specialty, health system, etc. Then links deeper to allow the appointment to be made."
+    },
+    {
+      "code": "fhir_provider_to_provider_endpoint",
+      "display": "FHIR Provider to Provider",
+      "definition": "A FHIR service that a healthcare provider advertises for exchanging clinical information with other providers. Advertise specific workflows separately when available."
+    },
+    {
+      "code": "direct_provider_to_provider_endpoint",
+      "display": "Direct Provider to Provider",
+      "definition": "A Direct address that a healthcare provider advertises for receiving general clinical messages from other providers. A sender can use this address without selecting a specific workflow such as a referral."
+    },
+    {
+      "code": "direct_patient_access_endpoint",
+      "display": "Direct Patient Access",
+      "definition": "A Direct address for patients to request or receive their own health information."
+    },
+    {
+      "code": "direct_care_case_manager_endpoint",
+      "display": "Direct Care Case Manager",
+      "definition": "A Direct address for exchanging case information with a care manager or case manager."
+    },
+    {
+      "code": "direct_care_coordination_endpoint",
+      "display": "Direct Care Coordination",
+      "definition": "A care team's Direct address for coordinating the services a patient receives across care settings."
+    },
+    {
+      "code": "direct_advanced_eob_endpoint",
+      "display": "Direct Advanced EOB",
+      "definition": "A Direct address for exchanging advance explanations of benefits for planned care."
+    },
+    {
+      "code": "direct_coverage_requirements_endpoint",
+      "display": "Direct Coverage Requirements",
+      "definition": "A Direct address for asking about coverage requirements for a proposed item or service."
+    },
+    {
+      "code": "direct_documentation_templates_and_rules_endpoint",
+      "display": "Direct Documentation Templates and Rules",
+      "definition": "A Direct address for exchanging documentation templates and rules for a coverage request."
+    },
+    {
+      "code": "direct_prior_authorization_endpoint",
+      "display": "Direct Prior Authorization",
+      "definition": "A Direct address for exchanging prior authorization requests, supporting documents or decisions."
+    },
+    {
+      "code": "direct_formulary_endpoint",
+      "display": "Direct Formulary",
+      "definition": "A Direct address for exchanging information about a plan's covered drugs and formulary restrictions."
+    },
+    {
+      "code": "direct_prescriptions_endpoint",
+      "display": "Direct Prescriptions",
+      "definition": "A Direct address for correspondence about prescriptions, such as a request for clarification."
+    },
+    {
+      "code": "direct_item_service_prices_endpoint",
+      "display": "Direct Item Service Prices",
+      "definition": "A Direct address for exchanging pricing information about specific items or services."
+    },
+    {
+      "code": "direct_good_faith_estimates_endpoint",
+      "display": "Direct Good Faith Estimates",
+      "definition": "A Direct address for exchanging estimates of a patient's expected costs for care."
+    },
+    {
+      "code": "direct_quality_measure_reporting_endpoint",
+      "display": "Direct Quality Measure Reporting",
+      "definition": "A Direct address for submitting or exchanging quality measure reports."
+    },
+    {
+      "code": "direct_adverse_event_reporting_endpoint",
+      "display": "Direct Adverse Event Reporting",
+      "definition": "A Direct address for sending reports of adverse events to the designated recipient."
+    },
+    {
+      "code": "direct_notifications_endpoint",
+      "display": "Direct Notifications",
+      "definition": "A Direct address for delivering event notices to a recipient or service."
+    },
+    {
+      "code": "direct_adt_notifications_endpoint",
+      "display": "Direct ADT Notifications",
+      "definition": "A Direct address for delivering patient admission, discharge and transfer notifications."
+    },
+    {
+      "code": "direct_scheduling_endpoint",
+      "display": "Direct Scheduling",
+      "definition": "A Direct address for requesting or coordinating appointments."
+    },
+    {
+      "code": "direct_release_of_information_endpoint",
+      "display": "Direct Release of Information",
+      "definition": "A Direct address for submitting or handling requests to release health information."
+    },
+    {
+      "code": "direct_medical_records_endpoint",
+      "display": "Direct Medical Records",
+      "definition": "A Direct address for exchanging patient records and clinical documents."
+    },
+    {
+      "code": "direct_administrative_endpoint",
+      "display": "Direct Administrative",
+      "definition": "A Direct address for administrative correspondence with an organization."
+    },
+    {
+      "code": "direct_support_endpoint",
+      "display": "Direct Support",
+      "definition": "A Direct address for requesting customer service or technical assistance."
+    },
+    {
+      "code": "direct_billing_endpoint",
+      "display": "Direct Billing",
+      "definition": "A Direct address for questions about bills, charges or account corrections."
+    },
+    {
+      "code": "direct_referrals_endpoint",
+      "display": "Direct Referrals",
+      "definition": "A Direct address for sending patient referrals and accompanying clinical information."
+    },
+    {
+      "code": "direct_transitions_of_care_endpoint",
+      "display": "Direct Transitions of Care",
+      "definition": "A Direct address for sharing handoff information when a patient transfers between care settings."
+    },
+    {
+      "code": "direct_provider_directory_endpoint",
+      "display": "Direct Provider Directory",
+      "definition": "A Direct address for submitting or resolving provider directory corrections."
+    },
+    {
+      "code": "direct_care_plan_review_endpoint",
+      "display": "Direct Care Plan Review",
+      "definition": "A Direct address for sending a care plan for review or approval."
+    },
+    {
+      "code": "direct_public_health_reporting_endpoint",
+      "display": "Direct Public Health Reporting",
+      "definition": "A Direct address for submitting public health reports to a designated recipient."
+    },
+    {
+      "code": "direct_payments_endpoint",
+      "display": "Direct Payments",
+      "definition": "A Direct address for payer correspondence about payments and remittances."
+    },
+    {
+      "code": "ihe_provider_to_provider_endpoint",
+      "display": "IHE Provider to Provider",
+      "definition": "An endpoint that a healthcare provider advertises for clinical exchange with other providers using IHE transactions. Use the accompanying profile, actor and transaction details to determine how to connect."
+    },
+    {
+      "code": "ihe_xca_iti18_initiating_gateway_sync_endpoint",
+      "display": "IHE XCA ITI-18 Initiating Gateway Synchronous",
+      "definition": "Route a registry query through an initiating gateway (XCA ITI-18, synchronous)."
+    },
+    {
+      "code": "ihe_xca_iti43_initiating_gateway_sync_endpoint",
+      "display": "IHE XCA ITI-43 Initiating Gateway Synchronous",
+      "definition": "Retrieve documents through an initiating gateway (XCA ITI-43, synchronous)."
+    },
+    {
+      "code": "ihe_xca_iti18_initiating_gateway_async_endpoint",
+      "display": "IHE XCA ITI-18 Initiating Gateway Asynchronous",
+      "definition": "Route a registry query through an initiating gateway (XCA ITI-18, asynchronous request)."
+    },
+    {
+      "code": "ihe_xca_iti43_initiating_gateway_async_endpoint",
+      "display": "IHE XCA ITI-43 Initiating Gateway Asynchronous",
+      "definition": "Retrieve documents through an initiating gateway (XCA ITI-43, asynchronous request)."
+    },
+    {
+      "code": "ihe_xca_iti38_initiating_gateway_async_response_endpoint",
+      "display": "IHE XCA ITI-38 Initiating Gateway Asynchronous Response",
+      "definition": "Deliver a cross-gateway query response to the initiating gateway (XCA ITI-38, asynchronous response)."
+    },
+    {
+      "code": "ihe_xca_iti39_initiating_gateway_async_response_endpoint",
+      "display": "IHE XCA ITI-39 Initiating Gateway Asynchronous Response",
+      "definition": "Deliver a cross-gateway retrieval response to the initiating gateway (XCA ITI-39, asynchronous response)."
+    },
+    {
+      "code": "ihe_xca_iti38_responding_gateway_sync_endpoint",
+      "display": "IHE XCA ITI-38 Responding Gateway Synchronous",
+      "definition": "Query a responding gateway for documents in its community (XCA ITI-38, synchronous)."
+    },
+    {
+      "code": "ihe_xca_iti39_responding_gateway_sync_endpoint",
+      "display": "IHE XCA ITI-39 Responding Gateway Synchronous",
+      "definition": "Retrieve documents from a responding gateway (XCA ITI-39, synchronous)."
+    },
+    {
+      "code": "ihe_xca_iti38_responding_gateway_async_endpoint",
+      "display": "IHE XCA ITI-38 Responding Gateway Asynchronous",
+      "definition": "Query a responding gateway for documents in its community (XCA ITI-38, asynchronous request)."
+    },
+    {
+      "code": "ihe_xca_iti39_responding_gateway_async_endpoint",
+      "display": "IHE XCA ITI-39 Responding Gateway Asynchronous",
+      "definition": "Retrieve documents from a responding gateway (XCA ITI-39, asynchronous request)."
+    },
+    {
+      "code": "ihe_xcpd_iti55_initiating_gateway_async_response_endpoint",
+      "display": "IHE XCPD ITI-55 Initiating Gateway Asynchronous Response",
+      "definition": "Deliver a patient discovery response to the initiating gateway (XCPD ITI-55, asynchronous response)."
+    },
+    {
+      "code": "ihe_xcpd_iti55_responding_gateway_sync_endpoint",
+      "display": "IHE XCPD ITI-55 Responding Gateway Synchronous",
+      "definition": "Ask a responding gateway to find a matching patient in its community (XCPD ITI-55, synchronous)."
+    },
+    {
+      "code": "ihe_xcpd_iti55_responding_gateway_async_endpoint",
+      "display": "IHE XCPD ITI-55 Responding Gateway Asynchronous",
+      "definition": "Ask a responding gateway to find a matching patient in its community (XCPD ITI-55, asynchronous request)."
+    },
+    {
+      "code": "ihe_xds_iti8_registry_sync_endpoint",
+      "display": "IHE XDS ITI-8 Registry Synchronous",
+      "definition": "Feed patient identity updates to a document registry (XDS ITI-8, synchronous)."
+    },
+    {
+      "code": "ihe_xds_iti44_registry_sync_endpoint",
+      "display": "IHE XDS ITI-44 Registry Synchronous",
+      "definition": "Feed HL7 v3 patient identity updates to a document registry (XDS ITI-44, synchronous)."
+    },
+    {
+      "code": "ihe_xds_iti42_registry_sync_endpoint",
+      "display": "IHE XDS ITI-42 Registry Synchronous",
+      "definition": "Register document metadata with a registry (XDS ITI-42, synchronous)."
+    },
+    {
+      "code": "ihe_xds_iti18_registry_sync_endpoint",
+      "display": "IHE XDS ITI-18 Registry Synchronous",
+      "definition": "Query the registry for document metadata (XDS ITI-18, synchronous)."
+    },
+    {
+      "code": "ihe_xds_iti61_registry_sync_endpoint",
+      "display": "IHE XDS ITI-61 Registry Synchronous",
+      "definition": "Register an on-demand document entry with a registry (XDS ITI-61, synchronous)."
+    },
+    {
+      "code": "ihe_xds_iti42_registry_async_endpoint",
+      "display": "IHE XDS ITI-42 Registry Asynchronous",
+      "definition": "Register document metadata with a registry (XDS ITI-42, asynchronous request)."
+    },
+    {
+      "code": "ihe_xds_iti18_registry_async_endpoint",
+      "display": "IHE XDS ITI-18 Registry Asynchronous",
+      "definition": "Query the registry for document metadata (XDS ITI-18, asynchronous request)."
+    },
+    {
+      "code": "ihe_xds_iti61_registry_async_endpoint",
+      "display": "IHE XDS ITI-61 Registry Asynchronous",
+      "definition": "Register an on-demand document entry with a registry (XDS ITI-61, asynchronous request)."
+    },
+    {
+      "code": "ihe_xds_iti41_repository_sync_endpoint",
+      "display": "IHE XDS ITI-41 Repository Synchronous",
+      "definition": "Submit a document set to a repository for storage and registration (XDS ITI-41, synchronous)."
+    },
+    {
+      "code": "ihe_xds_iti43_repository_sync_endpoint",
+      "display": "IHE XDS ITI-43 Repository Synchronous",
+      "definition": "Retrieve a document set from a repository or integrated source/repository (XDS ITI-43, synchronous)."
+    },
+    {
+      "code": "ihe_xds_iti41_repository_async_endpoint",
+      "display": "IHE XDS ITI-41 Repository Asynchronous",
+      "definition": "Submit a document set to a repository for storage and registration (XDS ITI-41, asynchronous request)."
+    },
+    {
+      "code": "ihe_xds_iti43_repository_async_endpoint",
+      "display": "IHE XDS ITI-43 Repository Asynchronous",
+      "definition": "Retrieve a document set from a repository or integrated source/repository (XDS ITI-43, asynchronous request)."
+    },
+    {
+      "code": "ihe_xds_iti42_repository_async_response_endpoint",
+      "display": "IHE XDS ITI-42 Repository Asynchronous Response",
+      "definition": "Deliver a document registration response to the repository (XDS ITI-42, asynchronous response)."
+    },
+    {
+      "code": "ihe_xds_iti43_on_demand_source_sync_endpoint",
+      "display": "IHE XDS ITI-43 On Demand Source Synchronous",
+      "definition": "Retrieve documents from an on-demand document source (XDS ITI-43, synchronous)."
+    },
+    {
+      "code": "ihe_xds_iti43_on_demand_source_async_endpoint",
+      "display": "IHE XDS ITI-43 On Demand Source Asynchronous",
+      "definition": "Retrieve documents from an on-demand document source (XDS ITI-43, asynchronous request)."
+    },
+    {
+      "code": "ihe_xds_iti61_on_demand_source_async_response_endpoint",
+      "display": "IHE XDS ITI-61 On Demand Source Asynchronous Response",
+      "definition": "Deliver a registration response to the on-demand source (XDS ITI-61, asynchronous response)."
+    },
+    {
+      "code": "ihe_xds_iti41_document_source_async_response_endpoint",
+      "display": "IHE XDS ITI-41 Document Source Asynchronous Response",
+      "definition": "Deliver a submission response to the document source (XDS ITI-41, asynchronous response)."
+    },
+    {
+      "code": "ihe_xds_iti18_document_consumer_async_response_endpoint",
+      "display": "IHE XDS ITI-18 Document Consumer Asynchronous Response",
+      "definition": "Deliver a registry query response to the document consumer (XDS ITI-18, asynchronous response)."
+    },
+    {
+      "code": "ihe_xds_iti43_document_consumer_async_response_endpoint",
+      "display": "IHE XDS ITI-43 Document Consumer Asynchronous Response",
+      "definition": "Deliver a document retrieval response to the document consumer (XDS ITI-43, asynchronous response)."
+    },
+    {
+      "code": "ihe_pdq_iti21_demographics_supplier_sync_endpoint",
+      "display": "IHE PDQ ITI-21 Demographics Supplier Synchronous",
+      "definition": "Query the patient demographics supplier for matching patients (PDQ ITI-21, synchronous)."
+    },
+    {
+      "code": "ihe_pdq_iti22_demographics_supplier_sync_endpoint",
+      "display": "IHE PDQ ITI-22 Demographics Supplier Synchronous",
+      "definition": "Query the patient demographics supplier for patients and visits (PDQ ITI-22, synchronous)."
+    },
+    {
+      "code": "ihe_pix_iti8_identifier_manager_sync_endpoint",
+      "display": "IHE PIX ITI-8 Identifier Manager Synchronous",
+      "definition": "Send a patient identity feed to the identifier cross-reference manager (PIX ITI-8, synchronous)."
+    },
+    {
+      "code": "ihe_pix_iti30_identifier_manager_sync_endpoint",
+      "display": "IHE PIX ITI-30 Identifier Manager Synchronous",
+      "definition": "Send HL7 v3 patient identity updates to the identifier cross-reference manager (PIX ITI-30, synchronous)."
+    },
+    {
+      "code": "ihe_pix_iti9_identifier_manager_sync_endpoint",
+      "display": "IHE PIX ITI-9 Identifier Manager Synchronous",
+      "definition": "Query the cross-reference manager for patient identifiers across domains (PIX ITI-9, synchronous)."
+    },
+    {
+      "code": "ihe_pix_iti10_identifier_consumer_sync_endpoint",
+      "display": "IHE PIX ITI-10 Identifier Consumer Synchronous",
+      "definition": "Send a patient identifier cross-reference update to the subscribing consumer (PIX ITI-10, synchronous)."
+    },
+    {
+      "code": "ihe_xdr_iti41_document_recipient_sync_endpoint",
+      "display": "IHE XDR ITI-41 Document Recipient Synchronous",
+      "definition": "Send a document set directly to a designated recipient (XDR ITI-41, synchronous)."
+    },
+    {
+      "code": "ihe_mhd_iti65_document_recipient_endpoint",
+      "display": "IHE MHD ITI-65 Document Recipient",
+      "definition": "Provide a document bundle to a mobile document sharing recipient (MHD ITI-65)."
+    }
+  ],
+  "experimental": true,
+  "caseSensitive": true,
+  "count": 88
+}

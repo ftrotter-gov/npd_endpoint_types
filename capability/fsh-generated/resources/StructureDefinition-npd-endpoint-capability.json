@@ -1,0 +1,166 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "npd-endpoint-capability",
+  "url": "https://directory.cms.gov/fhir/StructureDefinition/npd-endpoint-capability",
+  "version": "0.4.0",
+  "name": "NpdEndpointCapability",
+  "title": "NPD Endpoint Capability",
+  "status": "draft",
+  "experimental": true,
+  "description": "A service advertised at this address. Repeat once for each distinct combination of NPD service code, optional advertised version and optional profile. Preserve qualifiers supplied by the publisher.",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "expression": "Endpoint",
+      "type": "element"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "One advertised capability at this endpoint",
+        "definition": "A service advertised at this address. Repeat once for each distinct combination of NPD service code, optional advertised version and optional profile. Preserve qualifiers supplied by the publisher.",
+        "constraint": [
+          {
+            "key": "npd-profile-with-version",
+            "severity": "error",
+            "human": "A profile qualifier requires an advertised version in the same capability.",
+            "expression": "extension.where(url='profile').exists() implies extension.where(url='ig-version').exists()",
+            "source": "https://directory.cms.gov/fhir/StructureDefinition/npd-endpoint-capability"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "description": "Extensions are always sliced by (at least) url",
+          "rules": "closed"
+        },
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:capability",
+        "path": "Extension.extension",
+        "sliceName": "capability",
+        "short": "NPD service code from endpoint_types.json",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:capability.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:capability.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "capability"
+      },
+      {
+        "id": "Extension.extension:capability.value[x]",
+        "path": "Extension.extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://directory.cms.gov/fhir/ValueSet/npd-endpoint-capability"
+        }
+      },
+      {
+        "id": "Extension.extension:capability.value[x].system",
+        "path": "Extension.extension.value[x].system",
+        "min": 1,
+        "fixedUri": "https://directory.cms.gov/fhir/CodeSystem/npd-endpoint-capability"
+      },
+      {
+        "id": "Extension.extension:capability.value[x].code",
+        "path": "Extension.extension.value[x].code",
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:ig-version",
+        "path": "Extension.extension",
+        "sliceName": "ig-version",
+        "short": "Advertised IG or protocol version, preserved as text",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:ig-version.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:ig-version.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "ig-version"
+      },
+      {
+        "id": "Extension.extension:ig-version.value[x]",
+        "path": "Extension.extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:profile",
+        "path": "Extension.extension",
+        "sliceName": "profile",
+        "short": "Optional profile qualifier, such as uscore3.1",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:profile.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:profile.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "profile"
+      },
+      {
+        "id": "Extension.extension:profile.value[x]",
+        "path": "Extension.extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "https://directory.cms.gov/fhir/StructureDefinition/npd-endpoint-capability"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "max": "0"
+      }
+    ]
+  }
+}

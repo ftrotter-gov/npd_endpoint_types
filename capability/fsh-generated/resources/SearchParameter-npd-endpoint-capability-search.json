@@ -1,0 +1,15 @@
+{
+  "resourceType": "SearchParameter",
+  "id": "npd-endpoint-capability-search",
+  "url": "https://directory.cms.gov/fhir/SearchParameter/npd-endpoint-capability-search",
+  "name": "NpdEndpointCapabilitySearch",
+  "status": "draft",
+  "experimental": true,
+  "description": "Find endpoints by NPD service code across all advertised versions and profiles.",
+  "code": "endpoint-capability",
+  "base": [
+    "Endpoint"
+  ],
+  "type": "token",
+  "expression": "Endpoint.extension.where(url='https://directory.cms.gov/fhir/StructureDefinition/npd-endpoint-capability').extension.where(url='capability').value.ofType(Coding).where(system='https://directory.cms.gov/fhir/CodeSystem/npd-endpoint-capability')"
+}

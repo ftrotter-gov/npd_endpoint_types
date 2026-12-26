@@ -1,0 +1,15 @@
+{
+  "resourceType": "SearchParameter",
+  "id": "npd-endpoint-capability-key",
+  "url": "https://directory.cms.gov/fhir/SearchParameter/npd-endpoint-capability-key",
+  "name": "NpdEndpointCapabilityKey",
+  "status": "draft",
+  "experimental": true,
+  "description": "Match a complete key assembled within one capability occurrence. Use :exact and percent-encode # as %23.",
+  "code": "endpoint-capability-key",
+  "base": [
+    "Endpoint"
+  ],
+  "type": "string",
+  "expression": "Endpoint.extension.where(url='https://directory.cms.gov/fhir/StructureDefinition/npd-endpoint-capability').where(extension.where(url='capability').value.ofType(Coding).where(system='https://directory.cms.gov/fhir/CodeSystem/npd-endpoint-capability').exists()).select(extension.where(url='capability').value.ofType(Coding).code & ('#' + extension.where(url='ig-version').value.ofType(string)) & ('_' + extension.where(url='profile').value.ofType(string)))"
+}

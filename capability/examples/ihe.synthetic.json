@@ -1,0 +1,53 @@
+{
+  "resourceType": "Endpoint",
+  "id": "fictional-ihe",
+  "meta": {
+    "lastUpdated": "2026-12-01T12:00:00Z"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/us/ndh/StructureDefinition/base-ext-endpoint-ihe-specific-connection-type",
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes",
+            "code": "XCPD-RespGateway-PatientDiscovery",
+            "display": "XCPD RespondingGateway ITI-55 Cross Gateway Patient Discovery Synchronous"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://directory.cms.gov/fhir/StructureDefinition/npd-endpoint-capability",
+      "extension": [
+        {
+          "url": "capability",
+          "valueCoding": {
+            "system": "https://directory.cms.gov/fhir/CodeSystem/npd-endpoint-capability",
+            "code": "ihe_xcpd_iti55_responding_gateway_sync_endpoint",
+            "display": "IHE XCPD ITI-55 Responding Gateway Synchronous"
+          }
+        }
+      ]
+    }
+  ],
+  "status": "active",
+  "connectionType": {
+    "system": "https://profiles.ihe.net/ITI/mCSD/CodeSystem/MCSDEndpointTypes",
+    "code": "ihe-xcpd",
+    "display": "XCPD"
+  },
+  "name": "Example IHE patient discovery service",
+  "address": "https://example.org/xcpd/discovery",
+  "payloadType": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+          "version": "1.0.0",
+          "code": "not-applicable"
+        }
+      ]
+    }
+  ]
+}

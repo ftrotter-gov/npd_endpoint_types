@@ -2,9 +2,14 @@
 
 ## Getting started
 
-Check [endpoint_types.json](endpoint_types.json) for a family that describes
-the same service. If a payer adds a new protocol version, the family can
-usually stay the same. See the [payer index example](README.md#using-a-type-in-a-payer-index).
+Check [endpoint_types.json](endpoint_types.json) for an existing service code.
+When a payer advertises a new IG version of that service, reuse its code and
+record the version in a separate [capability entry](capability/README.md).
+See the [payer index example](README.md#using-a-type-in-a-payer-index).
+
+Add new service codes, including Direct and IHE services, to the catalog
+first. The build generates the NPD FHIR CodeSystem from this file. Maintain
+the reference link in `ig_url` and keep the code stable across IG releases.
 
 ### Writing issues
 
@@ -26,8 +31,9 @@ a setup script.
 ### Coding style and linters
 
 Use two spaces for indentation. Keep each `type` unique, use lowercase words
-separated by underscores, and omit version suffixes. Write the description
-for someone deciding which service to call.
+separated by underscores, and omit version suffixes in the catalog. Keep the
+advertised version and profile in endpoint examples whenever supplied.
+Write the description for someone deciding which service to call.
 
 ### Testing conventions
 
@@ -48,7 +54,18 @@ assert len({row["type"] for row in rows}) == len(rows), "Duplicate endpoint type
 PY
 ```
 
-Open each changed reference URL and confirm that it describes the service.
+After changing the catalog or FHIR Shorthand, regenerate the draft resources
+with SUSHI and check them against the examples.
+
+```sh
+python3 capability/build.py
+python3 capability/check_examples.py
+```
+
+Include the regenerated resources with the source changes. The second command
+can run on its own with Python 3. It checks the catalog, the extension, both
+search definitions and the mapping between advertisements and complete payer
+keys. Open each changed reference URL and confirm that it describes the service.
 
 ## Documentation
 
